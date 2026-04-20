@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 200" fill="none">
+  <!-- Big D shape - blue -->
+  <g fill="#1AABF0">
+    <!-- D outer shape -->
+    <path d="M20 20 L80 20 Q82 20 84 21 Q150 30 165 100 Q150 170 84 179 Q82 180 80 180 L20 180 Z"/>
+    <!-- D inner cutout (hollow) -->
+    <path d="M60 55 L78 55 Q80 55 82 56 Q110 65 118 100 Q110 135 82 144 Q80 145 78 145 L60 145 Z" fill="#ffffff"/>
+    <!-- Pipe fitting details -->
+    <rect x="20" y="14" width="60" height="18" rx="5"/>
+    <rect x="20" y="168" width="60" height="18" rx="5"/>
+  </g>
+
+  <!-- Three wavy lines inside the D cutout -->
+  <!-- Yellow wave (top) -->
+  <path d="M62 72 Q72 64 82 72 Q92 80 102 72 Q112 64 116 72" stroke="#FFE600" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Blue wave (middle) -->
+  <path d="M62 100 Q72 92 82 100 Q92 108 102 100 Q112 92 116 100" stroke="#1AABF0" stroke-width="8" stroke-linecap="round" fill="none"/>
+  <!-- Red wave (bottom) -->
+  <path d="M62 128 Q72 120 82 128 Q92 136 102 128 Q112 120 116 128" stroke="#E8271F" stroke-width="8" stroke-linecap="round" fill="none"/>
+
+  <!-- "anube" text -->
+  <text x="180" y="148" font-family="Arial, Helvetica, sans-serif" font-size="108" font-weight="700" fill="#1AABF0" letter-spacing="-3">anube</text>
+</svg>

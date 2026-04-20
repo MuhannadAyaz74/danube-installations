@@ -1,0 +1,153 @@
+/* =========================================
+   DANUBE GMBH — Global Styles
+   Logo palette: brand #1AABF0 · signal #E8271F · yellow #FFE600
+   ========================================= */
+
+/* ----- Reset & Base -------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { overflow-x: hidden; }
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+input, textarea, select, button {
+    font-family: "Source Sans 3", sans-serif;
+}
+
+/* ----- Lenis smooth-scroll element ----- */
+html.lenis { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+
+/* ----- Scrollbar hidden utility -------- */
+.hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.hide-scrollbar::-webkit-scrollbar { display: none; }
+
+/* ----- Pulsing dot animation ----------- */
+@keyframes dot-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.55; transform: scale(1.35); }
+}
+.badge-dot { animation: dot-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+/* ----- Navbar scroll state ------------- */
+#navbar {
+    background: transparent;
+    transition: background-color 0.45s ease, padding 0.45s ease, box-shadow 0.45s ease;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+#navbar.nav-scrolled {
+    background: rgba(6, 33, 56, 0.97);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.25);
+    padding-top: 0.6rem;
+    padding-bottom: 0.6rem;
+}
+/* On transparent, hero shows through — ensure links readable */
+#navbar:not(.nav-scrolled) .nav-link { color: rgba(255,255,255,0.9); }
+
+/* ----- Button component ---------------- */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.2s ease;
+    will-change: transform;
+}
+.btn-primary:hover { transform: translateY(-2px) scale(1.02); }
+.btn-primary:active { transform: translateY(0) scale(0.99); }
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+.btn-ghost:hover { transform: translateY(-2px); }
+
+/* ----- Form component ------------------ */
+.form-label {
+    display: block;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #0D1926;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.form-input {
+    width: 100%;
+    border: 1.5px solid #CBD8E6;
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    font-family: "Source Sans 3", sans-serif;
+    font-size: 1rem;
+    color: #0D1926;
+    background: rgba(240,246,252,0.5);
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.form-input:focus {
+    border-color: #1AABF0;
+    box-shadow: 0 0 0 3px rgba(26,171,240,0.12);
+}
+
+/* ----- Gallery tab --------------------- */
+.gallery-tab { cursor: pointer; }
+.gallery-tab.tab-active {
+    background: #062138;
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(6,33,56,0.15);
+}
+
+/* ----- Service card hover lift --------- */
+.service-card {
+    transform: translateY(0);
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.service-card:hover { transform: translateY(-6px); }
+
+/* ----- Gallery image zoom -------------- */
+.scale-108 { transform: scale(1.08); }
+
+/* ----- GSAP initial states (avoid flash) */
+.hero-elem         { opacity: 0; }
+.gs-reveal         { opacity: 0; }
+.gs-slide-left     { opacity: 0; }
+.gs-slide-right    { opacity: 0; }
+.gs-slide-up       { opacity: 0; }
+.service-card      { opacity: 0; }
+.gallery-item      { opacity: 0; }
+.testimonial-card  { opacity: 0; }
+.process-step      { opacity: 0; }
+.stat-block        { opacity: 0; }
+
+/* ----- Process connector line ---------- */
+.process-line {
+    transform-origin: left center;
+    transform: scaleX(0);
+    background: linear-gradient(to right, #1AABF0 0%, #CBD8E6 100%);
+}
+
+/* ----- Autofill fix -------------------- */
+input:-webkit-autofill,
+input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 30px #e8f4fb inset !important;
+    -webkit-text-fill-color: #0D1926 !important;
+}
+
+/* ----- Focus ring ---------------------- */
+*:focus-visible { outline: 2px solid #1AABF0; outline-offset: 3px; }
+
+/* py-4.5 shim (Tailwind JIT not always available on CDN) */
+.py-4\.5, .py-4_5 { padding-top: 1.125rem; padding-bottom: 1.125rem; }
